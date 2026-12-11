@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرعاية الطبية | للأجهزة والمستلزمات الطبية وتجهيز المستشفيات</title>
+    
+    <!-- استيراد خط Cairo و Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- استيراد مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استيراد أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- إعدادات Tailwind المخصصة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        whatsapp: {
+                            500: '#25D366',
+                            600: '#1ebe5d',
+                            700: '#128C7E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تحسينات إضافية لشريط التمرير والحركات */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-medical-600 selection:text-white">
+
+    <!-- شريط علوي للإعلانات وإعدادات الواتساب السريعة -->
+    <div class="bg-medical-900 text-white text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-truck-medical text-medical-200"></i>
+                    <span>توصيل سريع ومجهز لكافة المستشفيات والعيادات</span>
+                </span>
+                <span class="hidden md:flex items-center gap-1.5 text-medical-200">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>منتجات معتمدة بشهادات الجودة العالمية ISO & CE</span>
+                </span>
+            </div>
+            <div class="flex items-center gap-3 mr-auto sm:mr-0">
+                <button onclick="openSettingsModal()" class="flex items-center gap-1.5 bg-medical-800 hover:bg-medical-700 text-medical-100 px-3 py-1 rounded-full transition text-xs border border-medical-700" title="تعديل رقم واتساب المتجر والعملة">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>إعدادات المتجر (واتساب)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الهيدر الرئيسي (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                
+                <!-- الشعار (Logo) -->
+                <a href="#" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-medical-600 to-medical-800 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-heart-pulse text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-medical-900 tracking-tight leading-none">الرعاية<span class="text-medical-600">الطبية</span></h1>
+                        <p class="text-[11px] text-slate-500 font-medium mt-0.5">لتجهيز المستشفيات والعيادات</p>
+                    </div>
+                </a>
+
+                <!-- شريط البحث (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <input type="text" id="searchInputDesktop" oninput="handleSearch(this.value)" placeholder="ابحث عن جهاز طبي، سرير، أدوات جراحية..." 
+                            class="w-full bg-slate-100 border border-slate-200 focus:bg-white focus:border-medical-500 focus:ring-2 focus:ring-medical-200 rounded-xl py-2.5 pr-11 pl-4 text-sm transition outline-none">
+                        <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    </div>
+                </div>
+
+                <!-- روابط التنقل -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                    <a href="#hero" class="hover:text-medical-600 transition">الرئيسية</a>
+                    <a href="#products-section" class="hover:text-medical-600 transition">المنتجات</a>
+                    <a href="#features" class="hover:text-medical-600 transition">مميزاتنا</a>
+                    <a href="#footer" class="hover:text-medical-600 transition">تواصل معنا</a>
+                </nav>
+
+                <!-- أزرار الإجراءات (السلة + قائمة الجوال) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- زر تواصل واتساب مباشر -->
+                    <button onclick="openDirectWhatsApp()" class="hidden sm:flex items-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition active:scale-95">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>استشارة سريعة</span>
+                    </button>
+
+                    <!-- زر سلة المشتريات -->
+                    <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-medical-50 hover:bg-medical-100 text-medical-800 border border-medical-200 px-3.5 py-2.5 rounded-xl font-bold text-sm transition active:scale-95">
+                        <i class="fa-solid fa-cart-shopping text-medical-600 text-lg"></i>
+                        <span class="hidden sm:inline">السلة</span>
+                        <span id="cartBadge" class="bg-medical-600 text-white text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center shadow-sm">0</span>
+                    </button>
+
+                    <!-- زر القائمة للجوال -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط البحث للجوال -->
+            <div class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <input type="text" id="searchInputMobile" oninput="handleSearch(this.value)" placeholder="ابحث في الكتالوج الطبي..." 
+                        class="w-full bg-slate-100 border border-slate-200 focus:bg-white focus:border-medical-500 rounded-xl py-2 pr-10 pl-4 text-sm outline-none">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-2 shadow-lg">
+            <a href="#hero" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-medical-50 font-semibold text-slate-700">الرئيسية</a>
+            <a href="#products-section" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-medical-50 font-semibold text-slate-700">المنتجات والأجهزة</a>
+            <a href="#features" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-medical-50 font-semibold text-slate-700">لماذا تختارنا؟</a>
+            <a href="#footer" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-medical-50 font-semibold text-slate-700">تواصل معنا</a>
+            <button onclick="openDirectWhatsApp(); toggleMobileMenu();" class="w-full flex items-center justify-center gap-2 bg-whatsapp-500 text-white py-2.5 rounded-xl font-bold mt-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>تواصل عبر واتساب الآن</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- قسم الترحيب (Hero Section) -->
+    <section id="hero" class="relative overflow-hidden bg-gradient-to-b from-medical-50 via-white to-slate-50 pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-slate-200/60">
+        <!-- عناصر زخرفية في الخلفية -->
+        <div class="absolute top-0 left-0 w-72 h-72 bg-medical-200/30 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-sky-200/30 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- النص الرئيسي -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-medical-100/80 border border-medical-200 text-medical-800 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+                        <span class="w-2 h-2 rounded-full bg-medical-600 animate-ping"></span>
+                        <span>شريكك الموثوق في التجهيزات الطبية المتكاملة</span>
+                    </div>
+                    
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
+                        أحدث الأجهزة الطبية ومستلزمات <span class="text-medical-600">المستشفيات والعيادات</span> بأعلى معايير الجودة
+                    </h2>
+                    
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        نوفر تشكيلة شاملة من أجهزة التشخيص، الأثاث الطبي، أدوات الجراحة، ومستلزمات التعقيم. اطلب احتياجات منشأتك الطبية بسهولة وأرسل طلبك مباشرة عبر الواتساب.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products-section" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-medical-600 hover:bg-medical-700 text-white px-7 py-3.5 rounded-xl font-bold text-base shadow-lg shadow-medical-600/25 transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-stethoscope"></i>
+                            <span>تصفح الكتالوج الطبي</span>
+                        </a>
+                        <button onclick="openDirectWhatsApp()" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white px-7 py-3.5 rounded-xl font-bold text-base shadow-lg shadow-whatsapp-500/25 transition transform hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>اطلب عرض سعر عبر واتساب</span>
+                        </button>
+                    </div>
+
+                    <!-- إحصائيات سريعة -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl font-extrabold text-medical-700">+500</div>
+                            <div class="text-xs text-slate-500 font-medium">منتج وجهاز طبي</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-extrabold text-medical-700">+120</div>
+                            <div class="text-xs text-slate-500 font-medium">مستشفى وعيادة</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-extrabold text-medical-700">100%</div>
+                            <div class="text-xs text-slate-500 font-medium">ضمان وصيانة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة بصرية تفاعلية (Hero Visual) -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-medical-50 rounded-2xl p-5 flex flex-col items-center text-center border border-medical-100 hover:shadow-md transition">
+                                <div class="w-14 h-14 rounded-2xl bg-medical-600 text-white flex items-center justify-center text-2xl mb-3 shadow-sm">
+                                    <i class="fa-solid fa-heart-pulse"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-800 text-sm">أجهزة التشخيص</h3>
+                                <p class="text-xs text-slate-500 mt-1">ECG، سونار، مراقبة</p>
+                            </div>
+                            <div class="bg-sky-50 rounded-2xl p-5 flex flex-col items-center text-center border border-sky-100 hover:shadow-md transition">
+                                <div class="w-14 h-14 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-2xl mb-3 shadow-sm">
+                                    <i class="fa-solid fa-bed-pulse"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-800 text-sm">أثاث المستشفيات</h3>
+                                <p class="text-xs text-slate-500 mt-1">أسرة كهربائية وكراسي</p>
+                            </div>
+                            <div class="bg-teal-50 rounded-2xl p-5 flex flex-col items-center text-center border border-teal-100 hover:shadow-md transition">
+                                <div class="w-14 h-14 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-2xl mb-3 shadow-sm">
+                                    <i class="fa-solid fa-kit-medical"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-800 text-sm">أدوات الجراحة</h3>
+                                <p class="text-xs text-slate-500 mt-1">أطقم ستانلس معقمة</p>
+                            </div>
+                            <div class="bg-emerald-50 rounded-2xl p-5 flex flex-col items-center text-center border border-emerald-100 hover:shadow-md transition">
+                                <div class="w-14 h-14 rounded-2xl bg-whatsapp-500 text-white flex items-center justify-center text-2xl mb-3 shadow-sm">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-800 text-sm">طلب فوري</h3>
+                                <p class="text-xs text-slate-500 mt-1">تأكيد سريع عبر واتساب</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم الرئيسي للمنتجات والتصنيفات -->
+    <main id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- عنوان القسم وشريط الفلترة -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+                <span class="text-medical-600 font-bold text-sm tracking-wide">الكتالوج الطبي المتكامل</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">تصفح المنتجات والمستلزمات</h2>
+            </div>
+            <div class="text-sm text-slate-500 font-medium">
+                عرض <span id="productsCount" class="font-bold text-medical-700">10</span> منتج طبي متوفر
+            </div>
+        </div>
+
+        <!-- أزرار التصنيفات (Category Filter Tabs) -->
+        <div id="categoryFilters" class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-8 no-scrollbar">
+            <!-- يتم توليد الأزرار ديناميكياً عبر JavaScript -->
+        </div>
+
+        <!-- شبكة عرض المنتجات (Products Grid) -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- يتم توليد بطاقات المنتجات هنا عبر JavaScript -->
+        </div>
+
+        <!-- رسالة في حال عدم وجود نتائج بحث -->
+        <div id="emptySearchState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200/80 shadow-sm">
+            <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto text-2xl mb-4">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">لم يتم العثور على منتجات مطابقة</h3>
+            <p class="text-sm text-slate-500 mt-1">جرب البحث بكلمات مختلفة أو اختر تصنيفاً آخر</p>
+            <button onclick="resetFilters()" class="mt-4 bg-medical-600 text-white px-5 py-2 rounded-xl text-sm font-bold hover:bg-medical-700 transition">
+                عرض جميع المنتجات
+            </button>
+        </div>
+
+    </main>
+
+    <!-- قسم المميزات (لماذا تختارنا؟) -->
+    <section id="features" class="bg-white border-y border-slate-200/80 py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-medical-600 font-bold text-sm">معاييرنا الطبية</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">لماذا يثق بنا الأطباء والمستشفيات؟</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">نلتزم بتوفير أعلى مستويات الجودة والدعم الفني لضمان استمرارية العمل الطبي بكفاءة وأمان.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- ميزة 1 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 hover:border-medical-200 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-medical-100 text-medical-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">جودة طبية معتمدة</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">جميع الأجهزة والمستلزمات حاصلة على شهادات الاعتماد الدولية (FDA, CE, ISO) ومطابقة للمواصفات القياسية.</p>
+                </div>
+
+                <!-- ميزة 2 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 hover:border-medical-200 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">توصيل سريع وآمن</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">أسطول نقل مخصص لتوصيل الأجهزة الحساسة والمستلزمات الطبية إلى باب المستشفى أو العيادة في أسرع وقت.</p>
+                </div>
+
+                <!-- ميزة 3 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 hover:border-medical-200 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">ضمان وصيانة شاملة</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">ضمان حقيقي يصل إلى سنتين على الأجهزة الطبية مع توفير قطع الغيار الأصلية وخدمات المعايرة الدورية.</p>
+                </div>
+
+                <!-- ميزة 4 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 hover:border-medical-200 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">دعم فني وهندسي 24/7</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">فريق من المهندسين الطبيين جاهز للرد على استفساراتكم وتدريب الكوادر الطبية على تشغيل الأجهزة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر (Footer) -->
+    <footer id="footer" class="bg-slate-900 text-slate-300 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-slate-800">
+                
+                <!-- عن المتجر -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-medical-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-heart-pulse text-xl"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">الرعاية<span class="text-medical-400">الطبية</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        مؤسسة رائدة في توريد وتجهيز المستشفيات، المراكز الطبية، المختبرات، والعيادات التخصصية بأحدث التقنيات الطبية.
+                    </p>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#hero" class="hover:text-medical-400 transition">الرئيسية</a></li>
+                        <li><a href="#products-section" class="hover:text-medical-400 transition">جميع المنتجات الطبية</a></li>
+                        <li><a href="#features" class="hover:text-medical-400 transition">الضمان والصيانة</a></li>
+                        <li><button onclick="openSettingsModal()" class="hover:text-medical-400 transition">إعدادات رقم الواتساب</button></li>
+                    </ul>
+                </div>
+
+                <!-- الأقسام الطبية -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">الأقسام الرئيسية</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#products-section" onclick="filterByCategory('أجهزة تشخيص ومراقبة')" class="hover:text-medical-400 transition">أجهزة تشخيص ومراقبة</a></li>
+                        <li><a href="#products-section" onclick="filterByCategory('أثاث مستشفيات')" class="hover:text-medical-400 transition">أثاث مستشفيات</a></li>
+                        <li><a href="#products-section" onclick="filterByCategory('مستلزمات جراحية')" class="hover:text-medical-400 transition">مستلزمات جراحية</a></li>
+                        <li><a href="#products-section" onclick="filterByCategory('مستلزمات تعقيم ووقاية')" class="hover:text-medical-400 transition">مستلزمات تعقيم ووقاية</a></li>
+                    </ul>
+                </div>
+
+                <!-- معلومات التواصل -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">تواصل معنا</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-medical-400 mt-1"></i>
+                            <span>الحي الطبي، شارع المستشفيات الرئيسي، برج الرعاية</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-medical-400"></i>
+                            <span dir="ltr" id="footerPhoneDisplay">+966 50 000 0000</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-medical-400"></i>
+                            <span>sales@medicalcare-store.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 متجر الرعاية الطبية. جميع الحقوق محفوظة.</p>
+                <p>مصمم لخدمة القطاع الصحي وتسهيل طلبات التوريد الطبي</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر واتساب عائم في أسفل الشاشة -->
+    <button onclick="openDirectWhatsApp()" class="fixed bottom-6 left-6 z-30 w-14 h-14 bg-whatsapp-500 hover:bg-whatsapp-600 text-white rounded-full shadow-xl shadow-whatsapp-500/30 flex items-center justify-center text-3xl transition-transform hover:scale-110 active:scale-95" title="تواصل مباشر عبر واتساب">
+        <i class="fa-brands fa-whatsapp"></i>
+    </button>
+
+    <!-- ===================================================================== -->
+    <!-- سلة المشتريات الجانبية (Cart Drawer) -->
+    <!-- ===================================================================== -->
+    <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    
+    <aside id="cartDrawer" class="fixed top-0 left-0 bottom-0 w-full max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- رأس السلة -->
+        <div class="p-5 bg-medical-900 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-cart-shopping text-medical-300 text-xl"></i>
+                <h3 class="font-bold text-lg">سلة الطلبات الطبية</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="w-8 h-8 rounded-lg bg-medical-800 hover:bg-medical-700 flex items-center justify-center text-white transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- محتوى السلة (المنتجات + نموذج العميل) -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+            
+            <!-- قائمة المنتجات في السلة -->
+            <div id="cartItemsContainer" class="space-y-3">
+                <!-- يتم تعبئتها عبر JS -->
+            </div>
+
+            <!-- نموذج بيانات العميل والمنشأة الطبية -->
+            <div id="checkoutFormSection" class="hidden pt-4 border-t border-slate-200 space-y-4">
+                <h4 class="font-bold text-slate-800 flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-hospital-user text-medical-600"></i>
+                    <span>بيانات المستلم والمنشأة الطبية</span>
+                </h4>
+                
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">الاسم الكامل / المسؤول عن الطلب *</label>
+                        <input type="text" id="custName" placeholder="مثال: د. أحمد محمد" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-medical-500 rounded-xl px-3.5 py-2 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">اسم المستشفى / العيادة / المختبر *</label>
+                        <input type="text" id="custClinic" placeholder="مثال: مستشفى الشفاء التخصصي" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-medical-500 rounded-xl px-3.5 py-2 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">المدينة والعنوان التفصيلي *</label>
+                        <input type="text" id="custAddress" placeholder="المدينة - الحي - اسم الشارع" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-medical-500 rounded-xl px-3.5 py-2 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظات إضافية (اختياري)</label>
+                        <textarea id="custNotes" rows="2" placeholder="أي مواصفات خاصة أو موعد تسليم مفضل..." class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-medical-500 rounded-xl px-3.5 py-2 text-sm outline-none"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- تذييل السلة والإجمالي وزر الإرسال عبر واتساب -->
+        <div id="cartFooter" class="hidden p-5 bg-slate-50 border-t border-slate-200 space-y-4">
+            <div class="flex items-center justify-between text-base font-extrabold text-slate-900">
+                <span>الإجمالي التقديري:</span>
+                <span id="cartTotalPrice" class="text-xl text-medical-700">0 ر.س</span>
+            </div>
+            
+            <button onclick="sendOrderViaWhatsApp()" class="w-full flex items-center justify-center gap-2.5 bg-whatsapp-500 hover:bg-whatsapp-600 text-white py-3.5 px-4 rounded-xl font-bold text-base shadow-lg shadow-whatsapp-500/25 transition active:scale-98">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <span>إرسال الطلب عبر واتساب</span>
+            </button>
+            <p class="text-[11px] text-center text-slate-500">سيتم تحويلك إلى محادثة واتساب مع رسالة مفصلة بطلبك</p>
+        </div>
+
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة تفاصيل المنتج المنبثقة (Product Details Modal) -->
+    <!-- ===================================================================== -->
+    <div id="productModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in">
+            <div id="productModalContent">
+                <!-- يتم تعبئتها ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة إعدادات المتجر (تعديل رقم الواتساب والعملة) -->
+    <!-- ===================================================================== -->
+    <div id="settingsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-in space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-medical-600"></i>
+                    <span>إعدادات ربط الواتساب والمتجر</span>
+                </h3>
+                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">رقم واتساب استقبال الطلبات (مع رمز الدولة بدون +)</label>
+                    <input type="text" id="settingWhatsappInput" dir="ltr" placeholder="966500000000" class="w-full bg-slate-50 border border-slate-200 focus:border-medical-500 rounded-xl px-4 py-2.5 text-sm font-mono outline-none">
+                    <p class="text-[11px] text-slate-500 mt-1">مثال للسعودية: 966501234567 | للسودان: 249912345678 | لمصر: 201012345678</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">عملة المتجر</label>
+                    <input type="text" id="settingCurrencyInput" placeholder="ر.س" class="w-full bg-slate-50 border border-slate-200 focus:border-medical-500 rounded-xl px-4 py-2.5 text-sm outline-none">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition">إلغاء</button>
+                <button onclick="saveStoreSettings()" class="px-5 py-2 rounded-xl text-sm font-bold bg-medical-600 hover:bg-medical-700 text-white transition">حفظ الإعدادات</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- إشعار منبثق (Toast Notification) بديل لـ alert() -->
+    <!-- ===================================================================== -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- كود JavaScript التفاعلي -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. إعدادات المتجر الافتراضية (قابلة للتعديل والحفظ في LocalStorage)
+        let storeSettings = JSON.parse(localStorage.getItem('medStoreSettings')) || {
+            whatsappNumber: '966500000000', // ضع رقم الواتساب الافتراضي هنا
+            currency: 'ر.س'
+        };
+
+        // 2. قاعدة بيانات المنتجات الطبية (10 منتجات طبية متنوعة)
+        const medicalProducts = [
+            {
+                id: 1,
+                name: 'جهاز قياس ضغط الدم الرقمي الاحترافي',
+                category: 'أجهزة تشخيص ومراقبة',
+                price: 340,
+                badge: 'الأكثر طلباً',
+                icon: 'fa-heart-pulse',
+                color: 'from-sky-500 to-medical-600',
+                image: 'https://placehold.co/600x400/e0f2fe/0369a1?text=Digital+BP+Monitor',
+                shortDesc: 'قياس دقيق وسريع لضغط الدم الانقباضي والانبساطي والنبض مع شاشة LCD كبيرة.',
+                specs: [
+                    'تقنية القياس الذكي التلقائي (Oscillometric)',
+                    'ذاكرة تخزين لـ 120 قراءة لمستخدمين مختلفين',
+                    'مؤشر كشف عدم انتظام ضربات القلب (Arrhythmia)',
+                    'كفة ذراع مريحة مقاس قياسي وكبير (22-42 سم)',
+                    'يعمل بالبطارية أو محول كهرباء الطبي'
+                ]
+            },
+            {
+                id: 2,
+                name: 'جهاز تخطيط القلب الكهربائي (ECG) 12 قناة',
+                category: 'أجهزة تشخيص ومراقبة',
+                price: 4850,
+                badge: 'تجهيز عيادات',
+                icon: 'fa-wave-square',
+                color: 'from-medical-600 to-medical-800',
+                image: 'https://placehold.co/600x400/dbeafe/1e40af?text=12-Channel+ECG',
+                shortDesc: 'جهاز تخطيط قلب رقمي متطور بـ 12 قناة مع شاشة ملونة تعمل باللمس وطابعة حرارية مدمجة.',
+                specs: [
+                    'عرض وطباعة متزامنة لـ 12 قناة ECG بدقة عالية',
+                    'شاشة TFT ملونة مقاس 7 بوصة عالية الوضوح',
+                    'تحليل وتفسير تلقائي للموجات القلبية (Auto-Interpretation)',
+                    'بطارية ليثيوم مدمجة تكفي لعمل 4 ساعات متواصلة',
+                    'ذاكرة داخلية لحفظ أكثر من 1000 تخطيط مريض'
+                ]
+            },
+            {
+                id: 3,
+                name: 'سرير مستشفى كهربائي 3 حركات',
+                category: 'أثاث مستشفيات',
+                price: 3900,
+                badge: 'ضمان سنتين',
+                icon: 'fa-bed-pulse',
+                color: 'from-cyan-600 to-medical-700',
+                image: 'https://placehold.co/600x400/cffafe/0e7490?text=Electric+Hospital+Bed',
+                shortDesc: 'سرير طبي كهربائي مزود بـ 3 محركات هادئة للتحكم في الظهر والأرجل والارتفاع الكلي.',
+                specs: [
+                    'هيكل فولاذي مطلي بالإيبوكسي المقاوم للصدأ والبكتيريا',
+                    'جوانب حماية قابلة للطي من مادة ABS الطبية الآمنة',
+                    'ريموت تحكم سلكي سهل الاستخدام للمريض والممرض',
+                    'عجلات طبية صامتة مقاس 5 بوصة مع فرامل مركزية',
+                    'شامل مرتبة طبية مقاومة للماء والسوائل وحامل محاليل'
+                ]
+            },
+            {
+                id: 4,
+                name: 'جهاز قياس نسبة الأكسجين في الدم (Pulse Oximeter)',
+                category: 'أجهزة تشخيص ومراقبة',
+                price: 120,
+                badge: 'متوفر بكميات',
+                icon: 'fa-lungs',
+                color: 'from-teal-500 to-emerald-600',
+                image: 'https://placehold.co/600x400/ccfbf1/0f766e?text=Pulse+Oximeter',
+                shortDesc: 'جهاز قياس تشبع الأكسجين (SpO2) ومعدل النبض عبر الإصبع بشاشة OLED واضحة.',
+                specs: [
+                    'قراءة فورية لنسبة الأكسجين SpO2 ومعدل النبض PR',
+                    'شاشة OLED ثنائية اللون قابلة للدوران في 4 اتجاهات',
+                    'مؤشر بياني للموجة النبضية (Plethysmograph)',
+                    'إيقاف تشغيل تلقائي لتوفير الطاقة بعد 8 ثوانٍ',
+                    'مناسب للبالغين والأطفال مع حافظة حمل'
+                ]
+            },
+            {
+                id: 5,
+                name: 'طقم أدوات جراحية ستانلس ستيل متكامل',
+                category: 'مستلزمات جراحية',
+                price: 680,
+                badge: 'ستانلس ألماني',
+                icon: 'fa-kit-medical',
+                color: 'from-slate-600 to-slate-800',
+                image: 'https://placehold.co/600x400/f1f5f9/334155?text=Surgical+Instruments+Set',
+                shortDesc: 'حقيبة أدوات جراحية متكاملة (24 قطعة) مصنوعة من الفولاذ المقاوم للصدأ القابل للتعقيم.',
+                specs: [
+                    'مصنوع من الفولاذ الجراحي المقاوم للصدأ (Surgical Grade Stainless Steel)',
+                    'يتضمن: مقصات جراحية، ملاقط، حامل إبر، مشرط، ومباعدات',
+                    'مقاوم لدرجات الحرارة العالية في أجهزة التعقيم (Autoclave)',
+                    'علبة حفظ معدنية مبطنة ومخصصة للتعقيم والتنظيم',
+                    'مطابق للمواصفات الأوروبية للأدوات الجراحية'
+                ]
+            },
+            {
+                id: 6,
+                name: 'جهاز تعقيم بالبخار (أوتوكلاف) 24 لتر',
+                category: 'مستلزمات تعقيم ووقاية',
+                price: 3200,
+                badge: 'فئة Class B',
+                icon: 'fa-shield-virus',
+                color: 'from-blue-600 to-indigo-700',
+                image: 'https://placehold.co/600x400/e0e7ff/3730a3?text=Autoclave+Sterilizer+24L',
+                shortDesc: 'جهاز تعقيم بالبخار المضغوط سعة 24 لتر لعيادات الأسنان والجراحة والمختبرات.',
+                specs: [
+                    'غرفة تعقيم داخلية من الستانلس ستيل 304 بسعة 24 لتر',
+                    'برامج تعقيم متعددة بدرجة حرارة 121°C و 134°C',
+                    'نظام أمان مزدوج لقفل الباب وصمام تفريغ الضغط التلقائي',
+                    'شاشة رقمية لعرض درجة الحرارة والضغط والوقت المتبقي',
+                    'مزود بـ 3 صواني شبكية لحمل الأدوات الطبية'
+                ]
+            },
+            {
+                id: 7,
+                name: 'كرسي متحرك طبي قابل للطي',
+                category: 'أثاث مستشفيات',
+                price: 750,
+                badge: 'هيكل متين',
+                icon: 'fa-wheelchair',
+                color: 'from-sky-600 to-blue-700',
+                image: 'https://placehold.co/600x400/e0f2fe/0284c7?text=Medical+Wheelchair',
+                shortDesc: 'كرسي متحرك مريح وخفيف الوزن قابل للطي بسهولة لنقل المرضى داخل المستشفيات.',
+                specs: [
+                    'هيكل من الكروم المقاوم للصدأ يتحمل وزن حتى 120 كجم',
+                    'مقعد وظهر مبطن من الجلد الطبي سهل التنظيف والتعقيم',
+                    'مساند أقدام قابلة للفك والتعديل حسب طول المريض',
+                    'عجلات خلفية كبيرة صلبة لا تحتاج لنفخ مع فرامل يدوية',
+                    'سهل الطي والتخزين في السيارات والممرات'
+                ]
+            },
+            {
+                id: 8,
+                name: 'سماعة طبية احترافية (Stethoscope)',
+                category: 'أجهزة تشخيص ومراقبة',
+                price: 290,
+                badge: 'صوت نقي',
+                icon: 'fa-stethoscope',
+                color: 'from-medical-500 to-teal-600',
+                image: 'https://placehold.co/600x400/f0fdfa/0d9488?text=Pro+Stethoscope',
+                shortDesc: 'سماعة طبيب مزدوجة الرأس ذات حساسية صوتية عالية لفحص القلب والرئتين بدقة.',
+                specs: [
+                    'رأس مزدوج من الفولاذ المقاوم للصدأ (للبالغين والأطفال)',
+                    'أنبوب صوتي عازل للضوضاء الخارجية وعالي المرونة',
+                    'سدادات أذن سيليكون ناعمة ومريحة للاستخدام الطويل',
+                    'حلقة عازلة للبرودة لراحة المريض أثناء الفحص',
+                    'متوفرة باللون الأسود والكحلي الطبي'
+                ]
+            },
+            {
+                id: 9,
+                name: 'جهاز سونار محمول (Ultrasound)',
+                category: 'أجهزة تشخيص ومراقبة',
+                price: 9500,
+                badge: 'تقنية حديثة',
+                icon: 'fa-laptop-medical',
+                color: 'from-indigo-600 to-medical-800',
+                image: 'https://placehold.co/600x400/eff6ff/1d4ed8?text=Portable+Ultrasound',
+                shortDesc: 'جهاز تصوير بالموجات فوق الصوتية محمول وعالي الدقة للطوارئ والعيادات.',
+                specs: [
+                    'تصميم مدمج وخفيف الوزن للتنقل السريع بين الأقسام',
+                    'شاشة LED عالية الدقة مقاس 12.1 بوصة',
+                    'يدعم مجسات متعددة (Convex, Linear, Transvaginal)',
+                    'حزم قياس متكاملة للنساء والتوليد والباطنة والقلب',
+                    'منافذ USB و HDMI لنقل الصور والتقارير الطبية'
+                ]
+            },
+            {
+                id: 10,
+                name: 'مستلزمات وقائية (كمامات N95 وقفازات معقمة)',
+                category: 'مستلزمات تعقيم ووقاية',
+                price: 185,
+                badge: 'عبوة توفيرية',
+                icon: 'fa-head-side-mask',
+                color: 'from-emerald-500 to-teal-700',
+                image: 'https://placehold.co/600x400/ecfdf5/047857?text=PPE+Medical+Kit',
+                shortDesc: 'باقة وقائية متكاملة للكوادر الطبية تشمل كرتون كمامات N95 وعلب قفازات نتريل.',
+                specs: [
+                    'علبة كمامات طبية N95 عالية الترشيح (50 كمامة)',
+                    'علبتين قفازات فحص طبية نتريل خالية من البودرة (200 قفاز)',
+                    'مقاومة للسوائل والفيروسات ومعتمدة للاستخدام الجراحي',
+                    'مريحة للتنفس ولا تسبب حساسية الجلد',
+                    'تاريخ صلاحية طويل وتغليف محكم'
+                ]
+            }
+        ];
+
+        // 3. متغيرات الحالة (State)
+        let cart = JSON.parse(localStorage.getItem('medStoreCart')) || [];
+        let selectedCategory = 'الكل';
+        let searchQuery = '';
+
+        // 4. تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStoreSettingsUI();
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+        });
+
+        // 5. عرض أزرار التصنيفات
+        function renderCategories() {
+            const categories = ['الكل', ...new Set(medicalProducts.map(p => p.category))];
+            const container = document.getElementById('categoryFilters');
+            
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === selectedCategory;
+                return `
+                    <button onclick="filterByCategory('${cat}')" 
+                        class="shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${
+                            isActive 
+                            ? 'bg-medical-600 text-white shadow-md shadow-medical-600/20' 
+                            : 'bg-white text-slate-600 hover:bg-medical-50 hover:text-medical-700 border border-slate-200'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // 6. تصفية المنتجات حسب القسم
+        function filterByCategory(category) {
+            selectedCategory = category;
+            renderCategories();
+            renderProducts();
+        }
+
+        // 7. البحث الفوري
+        function handleSearch(value) {
+            searchQuery = value.trim().toLowerCase();
+            // مزامنة حقلي البحث (الجوال والكمبيوتر)
+            document.getElementById('searchInputDesktop').value = value;
+            document.getElementById('searchInputMobile').value = value;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            selectedCategory = 'الكل';
+            searchQuery = '';
+            document.getElementById('searchInputDesktop').value = '';
+            document.getElementById('searchInputMobile').value = '';
+            renderCategories();
+            renderProducts();
+        }
+
+        // 8. عرض شبكة المنتجات
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptySearchState');
+            const countLabel = document.getElementById('productsCount');
+
+            const filtered = medicalProducts.filter(product => {
+                const matchCat = selectedCategory === 'الكل' || product.category === selectedCategory;
+                const matchSearch = product.name.toLowerCase().includes(searchQuery) || 
+                                    product.shortDesc.toLowerCase().includes(searchQuery) ||
+                                    product.category.toLowerCase().includes(searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            countLabel.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => `
+                <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-medical-200 transition-all duration-300 flex flex-col group">
+                    
+                    <!-- منطقة الصورة / الأيقونة -->
+                    <div onclick="openProductModal(${product.id})" class="relative h-48 bg-slate-100 cursor-pointer overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" 
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        
+                        <!-- بديل بصري أنيق في حال تعذر تحميل الصورة -->
+                        <div class="hidden w-full h-full bg-gradient-to-br ${product.color} text-white flex-col items-center justify-center p-4">
+                            <i class="fa-solid ${product.icon} text-5xl mb-2 opacity-90"></i>
+                            <span class="text-xs font-bold opacity-80">${product.category}</span>
+                        </div>
+
+                        <!-- شارة مميزة -->
+                        <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-medical-800 text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm">
+                            ${product.badge}
+                        </span>
+
+                        <!-- زر معاينة سريعة -->
+                        <div class="absolute inset-0 bg-slate-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="bg-white text-slate-900 text-xs font-bold px-4 py-2 rounded-xl shadow-lg flex items-center gap-1.5">
+                                <i class="fa-solid fa-eye text-medical-600"></i>
+                                <span>عرض المواصفات</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- تفاصيل البطاقة -->
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="text-[11px] font-bold text-medical-600 mb-1">${product.category}</div>
+                        <h3 onclick="openProductModal(${product.id})" class="font-bold text-base text-slate-900 hover:text-medical-600 cursor-pointer transition line-clamp-2 mb-2">
+                            ${product.name}
+                        </h3>
+                        <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-4 flex-1">
+                            ${product.shortDesc}
+                        </p>
+
+                        <!-- السعر -->
+                        <div class="flex items-baseline justify-between pt-3 border-t border-slate-100 mb-4">
+                            <span class="text-xs text-slate-400 font-medium">السعر:</span>
+                            <div class="text-lg font-extrabold text-medical-800">
+                                ${product.price.toLocaleString()} <span class="text-xs font-bold text-slate-500">${storeSettings.currency}</span>
+                            </div>
+                        </div>
+
+                        <!-- أزرار الإجراءات (أضف للسلة + طلب سريع واتساب) -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="addToCart(${product.id})" class="flex items-center justify-center gap-1.5 bg-medical-50 hover:bg-medical-600 text-medical-700 hover:text-white border border-medical-200 hover:border-medical-600 py-2.5 px-3 rounded-xl text-xs font-bold transition active:scale-95">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>أضف للسلة</span>
+                            </button>
+                            <button onclick="quickOrderSingleProduct(${product.id})" class="flex items-center justify-center gap-1.5 bg-whatsapp-500 hover:bg-whatsapp-600 text-white py-2.5 px-3 rounded-xl text-xs font-bold shadow-sm transition active:scale-95">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>طلب سريع</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 9. نافذة تفاصيل المنتج المنبثقة (Modal)
+        function openProductModal(productId) {
+            const product = medicalProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('productModal');
+            const content = document.getElementById('productModalContent');
+
+            content.innerHTML = `
+                <div class="relative">
+                    <button onclick="closeProductModal()" class="absolute top-4 left-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 shadow-md flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-12">
+                        <!-- جانب الصورة -->
+                        <div class="md:col-span-5 bg-slate-100 relative min-h-[220px] flex items-center justify-center">
+                            <img src="${product.image}" alt="${product.name}" 
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                 class="w-full h-full object-cover">
+                            <div class="hidden w-full h-full bg-gradient-to-br ${product.color} text-white flex-col items-center justify-center p-6 text-center">
+                                <i class="fa-solid ${product.icon} text-6xl mb-3"></i>
+                                <span class="text-sm font-bold">${product.category}</span>
+                            </div>
+                        </div>
+
+                        <!-- جانب التفاصيل -->
+                        <div class="md:col-span-7 p-6 sm:p-7 space-y-4">
+                            <div class="inline-block bg-medical-50 text-medical-700 text-xs font-bold px-3 py-1 rounded-full">
+                                ${product.category}
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-900 leading-snug">${product.name}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">${product.shortDesc}</p>
+                            
+                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                                <h4 class="text-xs font-extrabold text-slate-800 mb-2.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-list-check text-medical-600"></i>
+                                    <span>المواصفات الفنية والمميزات:</span>
+                                </h4>
+                                <ul class="space-y-1.5 text-xs text-slate-600">
+                                    ${product.specs.map(spec => `
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-medical-500 mt-0.5"></i>
+                                            <span>${spec}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2">
+                                <div>
+                                    <span class="text-xs text-slate-400 block">السعر المعتمد</span>
+                                    <span class="text-2xl font-extrabold text-medical-700">${product.price.toLocaleString()} ${storeSettings.currency}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="addToCart(${product.id}); closeProductModal();" class="bg-medical-600 hover:bg-medical-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+                                        <i class="fa-solid fa-cart-plus"></i>
+                                        <span>أضف للسلة</span>
+                                    </button>
+                                    <button onclick="quickOrderSingleProduct(${product.id})" class="bg-whatsapp-500 hover:bg-whatsapp-600 text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+                                        <i class="fa-brands fa-whatsapp text-base"></i>
+                                        <span>اطلب الآن</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 10. إدارة سلة المشتريات (إضافة، تعديل كمية، حذف، حفظ)
+        function addToCart(productId) {
+            const product = medicalProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            saveCart();
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`, 'success');
+        }
+
+        function updateQuantity(productId, delta) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex === -1) return;
+
+            cart[itemIndex].quantity += delta;
+            if (cart[itemIndex].quantity <= 0) {
+                cart.splice(itemIndex, 1);
+            }
+
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCartUI();
+            showToast('تم حذف المنتج من السلة', 'info');
+        }
+
+        function saveCart() {
+            localStorage.setItem('medStoreCart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cartBadge');
+            const container = document.getElementById('cartItemsContainer');
+            const formSection = document.getElementById('checkoutFormSection');
+            const footer = document.getElementById('cartFooter');
+            const totalPriceEl = document.getElementById('cartTotalPrice');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = totalCount;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto text-2xl">
+                            <i class="fa-solid fa-cart-arrow-down"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-700">سلة الطلبات فارغة حالياً</h4>
+                        <p class="text-xs text-slate-500 max-w-xs mx-auto">تصفح الأجهزة والمستلزمات الطبية وأضف ما تحتاجه لإرسال طلبك عبر الواتساب.</p>
+                        <button onclick="toggleCart(false)" class="mt-2 bg-medical-600 text-white px-5 py-2 rounded-xl text-xs font-bold hover:bg-medical-700 transition">
+                            تصفح المنتجات
+                        </button>
+                    </div>
+                `;
+                formSection.classList.add('hidden');
+                footer.classList.add('hidden');
+                return;
+            }
+
+            formSection.classList.remove('hidden');
+            footer.classList.remove('hidden');
+
+            let totalAmount = 0;
+
+            container.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.quantity;
+                totalAmount += itemTotal;
+                return `
+                    <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br ${item.color} text-white flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h5 class="font-bold text-xs text-slate-900 truncate">${item.name}</h5>
+                            <div class="text-xs font-extrabold text-medical-700 mt-1">
+                                ${itemTotal.toLocaleString()} ${storeSettings.currency}
+                            </div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 flex items-center justify-center text-xs font-bold">-</button>
+                                <span class="text-xs font-extrabold w-5 text-center">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 flex items-center justify-center text-xs font-bold">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-slate-400 hover:text-red-500 p-1.5 transition" title="حذف">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            totalPriceEl.textContent = `${totalAmount.toLocaleString()} ${storeSettings.currency}`;
+        }
+
+        // 11. فتح وإغلاق السلة الجانبية
+        function toggleCart(open) {
+            const overlay = document.getElementById('cartOverlay');
+            const drawer = document.getElementById('cartDrawer');
+
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    drawer.classList.remove('-translate-x-full');
+                }, 10);
+            } else {
+                drawer.classList.add('-translate-x-full');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // 12. الربط الذكي مع واتساب (إرسال السلة الكاملة أو طلب سريع)
+        function sendOrderViaWhatsApp() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة! أضف منتجات أولاً.', 'error');
+                return;
+            }
+
+            const name = document.getElementById('custName').value.trim();
+            const clinic = document.getElementById('custClinic').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const notes = document.getElementById('custNotes').value.trim();
+
+            if (!name || !clinic || !address) {
+                showToast('يرجى تعبئة الاسم واسم المستشفى/العيادة والعنوان لإتمام الطلب.', 'error');
+                return;
+            }
+
+            let totalAmount = 0;
+            let itemsText = '';
+
+            cart.forEach((item, index) => {
+                const subTotal = item.price * item.quantity;
+                totalAmount += subTotal;
+                itemsText += `${index + 1}. *${item.name}*\n   - الكمية: ${item.quantity} | السعر: ${subTotal.toLocaleString()} ${storeSettings.currency}\n`;
+            });
+
+            const message = 
+`🏥 *طلب توريد منتجات طبية جديد* 🏥
+------------------------------------
+👤 *بيانات العميل والمنشأة:*
+• الاسم: ${name}
+• المستشفى / العيادة: ${clinic}
+• العنوان: ${address}
+${notes ? `• ملاحظات: ${notes}\n` : ''}------------------------------------
+🛒 *تفاصيل المنتجات المطلوبة:*
+${itemsText}------------------------------------
+💰 *الإجمالي التقديري:* *${totalAmount.toLocaleString()} ${storeSettings.currency}*
+
+يرجى تأكيد توفر المنتجات وموعد التوصيل. شكراً لكم.`;
+
+            openWhatsAppUrl(message);
+        }
+
+        // طلب سريع لمنتج واحد مباشرة عبر واتساب
+        function quickOrderSingleProduct(productId) {
+            const product = medicalProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            const message = 
+`مرحباً *متجر الرعاية الطبية* 👋
+أرغب في الاستفسار وطلب المنتج التالي بشكل سريع:
+
+🩺 *المنتج:* ${product.name}
+📂 *القسم:* ${product.category}
+💰 *السعر المعروض:* ${product.price.toLocaleString()} ${storeSettings.currency}
+
+يرجى تزويدي بتفاصيل التوفر والتوصيل.`;
+
+            openWhatsAppUrl(message);
+        }
+
+        // تواصل عام مباشر مع المتجر
+        function openDirectWhatsApp() {
+            const message = `مرحباً *متجر الرعاية الطبية* 👋\nأرغب في الاستفسار عن الأجهزة والمستلزمات الطبية المتوفرة لديكم.`;
+            openWhatsAppUrl(message);
+        }
+
+        // فتح رابط الواتساب المنسق
+        function openWhatsAppUrl(text) {
+            const cleanPhone = storeSettings.whatsappNumber.replace(/[^0-9]/g, '');
+            const encodedText = encodeURIComponent(text);
+            const url = `https://wa.me/${cleanPhone}?text=${encodedText}`;
+            window.open(url, '_blank');
+        }
+
+        // 13. إدارة إعدادات المتجر (تغيير رقم الواتساب والعملة)
+        function openSettingsModal() {
+            document.getElementById('settingWhatsappInput').value = storeSettings.whatsappNumber;
+            document.getElementById('settingCurrencyInput').value = storeSettings.currency;
+            const modal = document.getElementById('settingsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settingsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveStoreSettings() {
+            const newPhone = document.getElementById('settingWhatsappInput').value.trim();
+            const newCurrency = document.getElementById('settingCurrencyInput').value.trim() || 'ر.س';
+
+            if (!newPhone || newPhone.length < 8) {
+                showToast('يرجى إدخال رقم واتساب صحيح مع رمز الدولة', 'error');
+                return;
+            }
+
+            storeSettings.whatsappNumber = newPhone.replace(/[^0-9]/g, '');
+            storeSettings.currency = newCurrency;
+            localStorage.setItem('medStoreSettings', JSON.stringify(storeSettings));
+
+            updateStoreSettingsUI();
+            renderProducts();
+            updateCartUI();
+            closeSettingsModal();
+            showToast('تم حفظ إعدادات الواتساب والعملة بنجاح!', 'success');
+        }
+
+        function updateStoreSettingsUI() {
+            const footerPhone = document.getElementById('footerPhoneDisplay');
+            if (footerPhone) {
+                footerPhone.textContent = `+${storeSettings.whatsappNumber}`;
+            }
+        }
+
+        // 14. قائمة الجوال وإشعارات Toast
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-slate-900 text-white border-r-4 border-whatsapp-500',
+                error: 'bg-red-600 text-white border-r-4 border-red-900',
+                info: 'bg-medical-800 text-white border-r-4 border-medical-300'
+            };
+
+            const icons = {
+                success: 'fa-circle-check text-whatsapp-500',
+                error: 'fa-circle-exclamation text-white',
+                info: 'fa-circle-info text-medical-300'
+            };
+
+            toast.className = `${colors[type]} px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-bold animate-fade-in max-w-sm`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type]} text-lg"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // إغلاق النوافذ المنبثقة عند النقر خارجها
+        window.addEventListener('click', (e) => {
+            const productModal = document.getElementById('productModal');
+            const settingsModal = document.getElementById('settingsModal');
+            if (e.target === productModal) closeProductModal();
+            if (e.target === settingsModal) closeSettingsModal();
+        });
+    </script>
+</body>
+</html>
